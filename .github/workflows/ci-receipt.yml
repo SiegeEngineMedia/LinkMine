@@ -1,0 +1,19 @@
+name: CI receipt
+
+on:
+  workflow_run:
+    workflows:
+      - "Game Surface CI Gate"
+      - "Hosted runner policy"
+    types: [completed, in_progress]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  receipt:
+    if: ${{ github.event.action == 'completed' || github.event.workflow_run.run_attempt > 1 }}
+    uses: SiegeEngineMedia/glue/.github/workflows/ci-receipt.yml@8e7056bfc803dc3c12b48b9e43f8493adf57711d
+    with:
+      run-id: ${{ github.event.workflow_run.id }}
