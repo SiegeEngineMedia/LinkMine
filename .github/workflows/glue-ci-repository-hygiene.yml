@@ -1,0 +1,18 @@
+name: Glue CI repository hygiene
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: glue-ci-repository-hygiene-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  repository-hygiene:
+    uses: SiegeEngineMedia/glue-ci/.github/workflows/repository-hygiene.yml@b1ba84bcfeb18949bbc0039436d500f3906dddbf
